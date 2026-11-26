@@ -7,14 +7,16 @@ import { ConfigPanel } from './components/ConfigPanel';
 import { PreviewGrid } from './components/PreviewGrid';
 import { Button } from './components/Button';
 import { IconTool } from './components/IconTool';
+import { ProductPageTool } from './components/ProductPageTool';
 import { GenerationConfig, Orientation, UploadedAsset, ToolMode } from './types';
 import { generateAssetsZip, sliceAsset, generateIconsZip } from './utils/clientGenerator';
 import { DEFAULT_ANNOTATION_CONFIG } from './utils/annotations';
+import { version } from './package.json';
 
 const DEFAULT_CONFIG: GenerationConfig = {
   mode: 'standard',
   panoramaCount: 2,
-  selectedDeviceIds: ['iphone-69', 'iphone-65', 'iphone-55'], // Start with required/popular
+  selectedDeviceIds: ['iphone-63', 'iphone-61'],
   orientation: Orientation.PORTRAIT,
   locales: ['en-US'],
   fitMode: 'contain',
@@ -172,7 +174,7 @@ const App: React.FC = () => {
             </div>
             <h1 className="text-lg font-bold text-slate-900 tracking-tight">AppMediaForge</h1>
           </div>
-          <p className="text-xs text-slate-500 mt-1">Ver 1.4.5 - Asset Automation</p>
+          <p className="text-xs text-slate-500 mt-1">Ver {version} - Asset Automation</p>
         </div>
         
         {/* Navigation Tabs (Tool Switcher) */}
@@ -181,6 +183,7 @@ const App: React.FC = () => {
             <div className="space-y-1">
                 <button
                     onClick={() => setActiveTool('screenshots')}
+                    aria-pressed={activeTool === 'screenshots'}
                     className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${activeTool === 'screenshots' ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-100'}`}
                 >
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -189,7 +192,18 @@ const App: React.FC = () => {
                     <span>Screenshots</span>
                 </button>
                 <button
+                    onClick={() => setActiveTool('product-page')}
+                    aria-pressed={activeTool === 'product-page'}
+                    className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${activeTool === 'product-page' ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-100'}`}
+                >
+                    <svg aria-hidden="true" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h18v14H3zM3 10h18M7 14h5m-5 2h8" />
+                    </svg>
+                    <span>Product Page Assets</span>
+                </button>
+                <button
                     onClick={() => setActiveTool('icons')}
+                    aria-pressed={activeTool === 'icons'}
                     className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${activeTool === 'icons' ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-100'}`}
                 >
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -207,13 +221,13 @@ const App: React.FC = () => {
                     onChange={handleConfigChange} 
                     onApplySplits={handleApplySplits}
                 />
-            ) : (
+            ) : activeTool === 'icons' ? (
                 <div className="bg-slate-100 p-4 rounded-lg text-xs text-slate-500 border border-slate-200">
                     <p className="mb-2 font-bold text-slate-700">App Icon Generator</p>
                     <p className="mb-2">1. Upload your highest resolution image (1024x1024) in the main area.</p>
                     <p>2. Click <strong>Generate & Zip</strong> below to download all standard iOS, Android, and Web icons.</p>
                 </div>
-            )}
+            ) : null}
         </div>
 
         <div className="p-5 border-t border-slate-200 bg-white space-y-3">
@@ -242,7 +256,7 @@ const App: React.FC = () => {
                         </a>
                     )}
                  </>
-             ) : (
+             ) : activeTool === 'icons' ? (
                  <>
                     <Button 
                         variant="primary" 
@@ -267,11 +281,14 @@ const App: React.FC = () => {
                         </a>
                     )}
                  </>
-             )}
+             ) : null}
 
              <div className="pt-2 text-center border-t border-slate-100 mt-2">
+                <a href="https://cnerd.ai/apps" className="text-xs font-medium text-blue-700 hover:underline">
+                  Back to CNERD Apps
+                </a>
                 <p className="text-[10px] text-slate-400 font-medium">
-                  Developed by <a href="https://www.LandWorksPro.com" target="_blank" rel="noopener noreferrer" className="hover:text-blue-500 hover:underline transition-colors">LandWorks Services LLC</a>
+                  Developed by LandWorks Services LLC
                 </p>
                 <p className="text-[10px] text-slate-400">
                    Michael Kintner
@@ -295,7 +312,7 @@ const App: React.FC = () => {
                  />
              </div>
              <div className="flex items-center space-x-4">
-                 <div className="text-xs text-slate-400">v1.4.5 (Icons + Screens)</div>
+                 <div className="text-xs text-slate-400">v{version}</div>
              </div>
          </header>
 
@@ -350,14 +367,17 @@ const App: React.FC = () => {
                     </section>
                 )}
              </div>
-         ) : (
+         ) : activeTool === 'icons' ? (
              <IconTool 
                 projectName={projectName} 
                 iconAsset={iconAsset}
                 onAssetAdded={handleIconAdded}
                 onRemoveAsset={handleIconRemove}
              />
-         )}
+         ) : null}
+         <div className={activeTool === 'product-page' ? 'flex-1 overflow-y-auto' : 'hidden'}>
+             <ProductPageTool projectName={safeProjectFilename} />
+         </div>
       </main>
     </div>
   );

@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+#root:empty::before {
+  content: 'Loading AppMediaForge…';
+  display: block;
+  margin-top: 20%;
+  color: #64748b;
+  text-align: center;
+}

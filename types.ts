@@ -11,7 +11,7 @@ export enum Orientation {
 }
 
 export type GenerationMode = 'standard' | 'panorama';
-export type ToolMode = 'screenshots' | 'icons'; // New: Switch between tools
+export type ToolMode = 'screenshots' | 'icons' | 'product-page';
 
 export interface Dimension {
   width: number;

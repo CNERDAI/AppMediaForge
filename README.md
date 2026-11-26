@@ -1,143 +1,73 @@
-# AppMediaForge (v1.4.5)
+<h1 align="center">AppMediaForge</h1>
 
-A browser-based automation tool for generating App Store Connect, Google Play Store, and web app marketing assets from a single source image.
+<p align="center"><strong>Turn your app screenshots into a launch kit.</strong></p>
 
-## Live Links
+<p align="center">
+  <a href="https://cnerd.ai/apps/appmediaforge/"><strong>Open AppMediaForge</strong></a> ·
+  <a href="#run-locally">Run locally</a> ·
+  <a href="CHANGELOG.md">What’s new</a>
+</p>
 
-- **Launch the app:** [https://landworkspro.com/tools/AppMediaForge/](https://landworkspro.com/tools/AppMediaForge/)
+[![AppMediaForge v1.4.6 showing four App Store screenshot exports for a demo hiking app](docs/images/v1.4.6-screenshots.jpg)](https://cnerd.ai/apps/appmediaforge/)
 
-Use the launch link to open the live AppMediaForge tool hosted by LandWorks Pro.
+## Spend less of release day resizing images
 
-## Screenshots
+You’ve captured the screens that show what your app can do. Drop them into AppMediaForge, pick your target devices, and preview how each export will look before you generate the ZIP. When you replace a source screenshot, you can regenerate the set without rebuilding each size by hand.
 
-![AppMediaForge source asset upload screen](docs/images/appmediaforge-source-assets.jpg)
+**Your images stay in your browser.** You can open the tool and start exporting without an account or API key.
 
-![AppMediaForge iPad output preview](docs/images/appmediaforge-ipad-output-preview.jpg)
+| Tool | What it makes |
+| --- | --- |
+| **Screenshots** | Portrait or landscape PNGs for iPhone, iPad, and Android. Reorder your screenshots, add captions or callouts, and export a ZIP organized by platform, locale, device, and orientation. |
+| **Panorama mode** | Split a wide composition into two, three, or four slides for a continuous store carousel. |
+| **Product Page Assets** | Preview the crop and Apple’s safe area, then download an opaque PNG for a product page header, search results, or both. |
+| **App Icons** | Turn a square source image into a ZIP of common iOS, Android, and web icon sizes. Start with a 1024 × 1024 image. |
 
-## What It Does
+## See it in action
 
-AppMediaForge helps app developers and small teams create store-ready screenshots and icon bundles without manually resizing, cropping, renaming, and organizing every asset. Everything runs in the browser, so source images stay on the user's machine.
+| Product page artwork | App icon bundles |
+| --- | --- |
+| [![The product page Header tool showing a 3840 by 1646 preview with Apple’s dashed safe-area guide](docs/images/v1.4.6-product-page-assets.jpg)](docs/images/v1.4.6-product-page-assets.jpg) | [![The app icon tool showing a source icon and a grid of output sizes](docs/images/v1.4.6-app-icons.jpg)](docs/images/v1.4.6-app-icons.jpg) |
+| Check the crop and see which artwork falls inside the safe area. | Preview the sizes before downloading the ZIP. |
 
-Use it to:
+The screenshots use **Trail Notes**, a fictional hiking app.
 
-- Generate iPhone, iPad, Android, and web assets from local image files.
-- Create standard screenshot sets or split wide marketing images into panorama-style carousel slices.
-- Add simple captions and background styling.
-- Add square, circle, and linked numbered callouts with optional outline lines.
-- Export organized ZIP files with platform, locale, device, and orientation folders.
-- Generate common iOS, Android, and web icon sizes from one 1024x1024 source image.
+## Start with your first export
 
-## Features & Supported Devices
+1. [Open AppMediaForge](https://cnerd.ai/apps/appmediaforge/) and drop in your PNG or JPG screenshots.
+2. Choose your target devices and orientation. Use **Fit** to keep the whole image or **Fill** to crop it to the output.
+3. Check **Output Preview**, then choose **Generate & Zip** and **Download ZIP**.
 
-This tool automatically resizes, pads/crops, and captions your source screenshots for the following required targets:
+For artwork or icons, choose the matching tool in the sidebar and upload a source image.
 
-**iOS (iPhone)**
-- iPhone 6.9" Display (iPhone 16 Pro Max)
-- iPhone 6.5" Display (iPhone 11 Pro Max / XS Max)
-- iPhone 5.5" Display (iPhone 8 Plus)
+## Apple export sizes
 
-**iPadOS (iPad)**
-- iPad Pro 12.9" (3rd Gen+)
-- iPad Pro 13" (M4)
-- iPad Pro 11"
-- iPad Air 10.9"
-- iPad 10.2"
+| Screenshot preset | Portrait | Landscape |
+| --- | ---: | ---: |
+| iPhone 6.1-inch | 1179 × 2556 | 2556 × 1179 |
+| iPhone 6.3-inch | 1206 × 2622 | 2622 × 1206 |
 
-**Android**
-- Android Phones (FHD+)
-- Android Tablets (7" & 10")
+Use either size for the 6.1-inch / 6.3-inch slot shown in App Store Connect. Additional iPhone, iPad, and Android presets are available in the tool. [Apple’s screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)
 
-**Capabilities**
-- **Panorama Mode:** Split wide marketing images into seamless carousels (2, 3, or 4 screens).
-- **Standard Mode:** Batch process single screenshots.
-- **Client-Side Generation:** Privacy-focused; images are processed entirely in your browser.
-- **ZIP Export:** Downloads a structured ZIP file ready for upload.
+| Product page asset | PNG size |
+| --- | ---: |
+| Header | 3840 × 1646 |
+| Search Results | 3840 × 2560 |
+| Universal (Header and Search Results) | 5244 × 2950 |
 
-## Deliverables Status
-- **A (Product Spec):** Implemented in UI flow.
-- **B (Architecture):** Client-side generator active.
-- **C (Data Model):** Updated for iPadOS support.
-- **D (API):** Reference endpoints provided (optional backend).
-- **E (Code):** Full frontend implementation + Server logic reference.
-- **F (Tests):** See `server/generator.test.ts`.
-- **G (Deployment):** Configured for static hosting.
+See [Apple’s creative asset specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications) for placement details.
 
-## Architecture
+## Run locally
 
-1.  **Frontend (Vite + React):**
-    -   Handles user interaction, file selection, and configuration.
-    -   Uses `HTMLCanvasElement` and `Blob` APIs for instant processing in the browser.
-2.  **Output:**
-    -   Generates a structured ZIP file organized by `Platform -> Locale -> Device -> Orientation`.
-3.  **Privacy:**
-    -   No backend is required for the current app.
-    -   Uploaded images are processed locally in the browser and are not sent to a server by the app.
+With Node.js and npm installed, run:
 
-## How to Run Locally
+```sh
+npm ci
+npm run dev
+```
 
-1.  **Install Dependencies:**
-    ```bash
-    npm install
-    ```
-
-2.  **Start Development Server:**
-    ```bash
-    npm run dev
-    ```
-    Access the app at `http://localhost:5173`.
+Open the local address Vite prints. Run `npm run build` to produce the static site in `dist/`, or `npm run preview` to check that build. AppMediaForge uses React, TypeScript, Canvas, and JSZip. Production uses same-origin JavaScript and CSS at [CNERD AI](https://cnerd.ai/apps/appmediaforge/).
 
 ## License
 
-AppMediaForge is released under the [MIT License](LICENSE).
-
-## Deployment Guide (Hostinger / Web Host)
-
-This app is configured as a static site, meaning it runs entirely in the browser and does not require a Node.js server for the basic functionality.
-
-### Build the App
-Run the following command on your local machine:
-```bash
-npm run build
-```
-This creates a `dist` folder containing the optimized HTML, CSS, and JS files.
-
-### Hosting Instructions
-1.  Log in to your hosting provider (e.g., Hostinger) -> **File Manager**.
-2.  Navigate to `public_html`.
-3.  Create a folder named `tools/AppMediaForge` (or your preferred path).
-4.  **Upload** the *contents* of your local `dist` folder into this new folder.
-5.  Visit `https://landworkspro.com/tools/AppMediaForge/`.
-
-### Embedding in WordPress
-To display the tool inside a WordPress page:
-1.  Upload the app as described above.
-2.  Use a **Custom HTML** block in WordPress:
-    ```html
-    <iframe
-      src="/tools/AppMediaForge/"
-      style="width: 100%; height: 100vh; min-height: 900px; border: none;"
-      title="App Store Asset Manager"
-    ></iframe>
-    ```
-
-## API / Server-Side (Optional Phase 2)
-
-If you enable server-side features for advanced processing or cloud storage:
-
-### `POST /api/generate`
-**Request:**
-```json
-{
-  "project_id": "proj_123",
-  "assets": ["asset_1_id"],
-  "config": { ...GenerationConfig... }
-}
-```
-
-### GCP Deployment
-1.  **Build Container:**
-    Create a `Dockerfile` that installs dependencies.
-2.  **Cloud Run:**
-    ```bash
-    gcloud run deploy ios-media-forge --source . --region us-central1 --allow-unauthenticated
-    ```
+[MIT](LICENSE). Built by Michael Kintner at LandWorks Services LLC.

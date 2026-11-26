@@ -1,12 +1,20 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from 'tailwindcss';
+import autoprefixer from 'autoprefixer';
 
-// https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
-  // Setting base to './' allows the app to be deployed in any subfolder
-  // on your Hostinger site without changing code.
-  base: './', 
+  // Keep asset URLs relative to the app's directory.
+  base: './',
+  css: {
+    postcss: {
+      plugins: [
+        tailwindcss({ content: ['./index.html', './App.tsx', './components/**/*.tsx'] }),
+        autoprefixer()
+      ]
+    }
+  },
   build: {
     outDir: 'dist',
     sourcemap: false

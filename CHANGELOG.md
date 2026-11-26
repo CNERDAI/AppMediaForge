@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.6 - 2026-11-26
+
+- Updated the 6.1-inch and 6.3-inch iPhone screenshot presets and requirement labels to match the App Store Connect upload slot.
+- Clarified the screenshot requirement for apps that run on iPad.
+- Added opaque PNG exports for Product Page Header, Search Results, and Universal artwork, with safe-area guides in the preview.
+- Moved the hosted app to CNERD AI and bundled its styles for same-origin hosting.
+
 ## 1.4.5 - 2026-06-18
 
 - Added explicit portrait and landscape controls for screenshot exports.

@@ -194,7 +194,7 @@ export const generateAssetsZip = async (assets: UploadedAsset[], config: Generat
             const sliceCanvas = document.createElement('canvas');
             sliceCanvas.width = singleW;
             sliceCanvas.height = singleH;
-            const sliceCtx = sliceCanvas.getContext('2d');
+            const sliceCtx = sliceCanvas.getContext('2d', { alpha: device.platform === 'Android' });
             if(!sliceCtx) continue;
 
             // Draw portion of wide canvas onto slice canvas
@@ -231,7 +231,7 @@ export const generateAssetsZip = async (assets: UploadedAsset[], config: Generat
         const canvas = document.createElement('canvas');
         canvas.width = targetW;
         canvas.height = targetH;
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext('2d', { alpha: device.platform === 'Android' });
         if (!ctx) continue;
 
         if (config.background.type === 'solid') {

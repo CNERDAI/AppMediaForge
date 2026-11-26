@@ -299,6 +299,7 @@ export const ConfigPanel: React.FC<ConfigPanelProps> = ({ config, onChange, onAp
         {/* iOS Section */}
         <div className="mb-4">
             <h4 className="text-xs font-bold text-slate-500 mb-2 border-b border-slate-200 pb-1">iOS Devices (iPhone)</h4>
+            <p className="mb-2 text-xs text-slate-600">For the 6.1″ / 6.3″ App Store Connect slot, use either size.</p>
             <div className="space-y-2">
             {iosDevices.map(device => (
                 <label key={device.id} className="flex items-center space-x-3 cursor-pointer group">
@@ -312,7 +313,7 @@ export const ConfigPanel: React.FC<ConfigPanelProps> = ({ config, onChange, onAp
                 </div>
                 <div className="flex-1">
                     <span className="text-sm font-medium text-slate-700 group-hover:text-slate-900">{device.name}</span>
-                    {device.required && <span className="ml-2 text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full font-medium">Required</span>}
+                    {device.required && <span className="ml-2 text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full font-medium">Required option</span>}
                 </div>
                 </label>
             ))}
@@ -335,7 +336,7 @@ export const ConfigPanel: React.FC<ConfigPanelProps> = ({ config, onChange, onAp
                 </div>
                 <div className="flex-1">
                     <span className="text-sm font-medium text-slate-700 group-hover:text-slate-900">{device.name}</span>
-                    {device.required && <span className="ml-2 text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full font-medium">Required</span>}
+                    {device.required && <span className="ml-2 text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full font-medium">Required for iPad apps</span>}
                 </div>
                 </label>
             ))}

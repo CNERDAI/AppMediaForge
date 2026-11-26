@@ -10,7 +10,7 @@ export const SUPPORTED_DEVICES: DeviceDefinition[] = [
     id: 'iphone-69',
     name: 'iPhone 6.9" Display',
     platform: 'iOS',
-    required: true,
+    required: false,
     acceptedSizes: [
       { width: 1290, height: 2796 },
       { width: 1320, height: 2868 },
@@ -21,7 +21,7 @@ export const SUPPORTED_DEVICES: DeviceDefinition[] = [
     id: 'iphone-65',
     name: 'iPhone 6.5" Display',
     platform: 'iOS',
-    required: true,
+    required: false,
     acceptedSizes: [
       { width: 1242, height: 2688 },
       { width: 1284, height: 2778 },
@@ -32,10 +32,9 @@ export const SUPPORTED_DEVICES: DeviceDefinition[] = [
     id: 'iphone-63',
     name: 'iPhone 6.3" Display',
     platform: 'iOS',
-    required: false,
+    required: true,
     acceptedSizes: [
       { width: 1206, height: 2622 },
-      { width: 1179, height: 2556 },
       { width: 2622, height: 1206 },
     ],
   },
@@ -43,18 +42,17 @@ export const SUPPORTED_DEVICES: DeviceDefinition[] = [
     id: 'iphone-61',
     name: 'iPhone 6.1" Display',
     platform: 'iOS',
-    required: false,
+    required: true,
     acceptedSizes: [
-      { width: 1170, height: 2532 },
       { width: 1179, height: 2556 },
-      { width: 2532, height: 1170 },
+      { width: 2556, height: 1179 },
     ],
   },
   {
     id: 'iphone-55',
     name: 'iPhone 5.5" Display',
     platform: 'iOS',
-    required: true,
+    required: false,
     acceptedSizes: [
       { width: 1242, height: 2208 },
       { width: 2208, height: 1242 },
@@ -66,7 +64,7 @@ export const SUPPORTED_DEVICES: DeviceDefinition[] = [
     id: 'ipad-pro-13',
     name: 'iPad Pro 13" (M4)',
     platform: 'iPadOS',
-    required: false,
+    required: true,
     acceptedSizes: [
       { width: 2064, height: 2752 },
       { width: 2752, height: 2064 }
@@ -76,7 +74,7 @@ export const SUPPORTED_DEVICES: DeviceDefinition[] = [
     id: 'ipad-pro-129',
     name: 'iPad Pro 12.9" (3rd Gen+)',
     platform: 'iPadOS',
-    required: true,
+    required: false,
     acceptedSizes: [
       { width: 2048, height: 2732 },
       { width: 2732, height: 2048 }
